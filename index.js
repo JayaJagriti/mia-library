@@ -21,8 +21,14 @@ document.addEventListener("DOMContentLoaded", function() {
         addForm.classList.toggle("hidden");
         Glass.classList.toggle("hidden");
     });
+    function saveBooks() {
+    localStorage.setItem("booklist", JSON.stringify(booklist));
+    }
 
-    let booklist = [];
+
+    //let booklist = [];
+    let booklist = JSON.parse(localStorage.getItem("booklist")) || [];
+
 
     function Book(BName, author, pages, status) {
         this.BName = BName;
@@ -47,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const newBook = new Book(BName, author, pages, status);
 
         addbook(newBook);
-
+        saveBooks();
         Bform.reset();
         displaybook();
 
@@ -78,6 +84,7 @@ document.addEventListener("DOMContentLoaded", function() {
             button.addEventListener('click', function(event){
                 const index = button.getAttribute('data-index');
                 booklist.splice(index,1);
+                saveBooks();
                 displaybook();
     
             });
@@ -88,15 +95,15 @@ document.addEventListener("DOMContentLoaded", function() {
         status.addEventListener('click', function(event){
         const index = status.getAttribute("data-index");
         const book = booklist[index];
-        book.status = book.status === 'read' ? 'not read' : 'read';
+       // book.status = book.status === 'read' ? 'not read' : 'read';
+        const status = Bform.querySelector("#status").value.toLowerCase();
+
+        saveBooks();
         displaybook();
     });
 });
 
     }
-
-
-
-    
+    displaybook();
 
 });
